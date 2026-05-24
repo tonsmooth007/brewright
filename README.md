@@ -20,7 +20,7 @@ It provides reusable infrastructure for:
 ## Maven Coordinates
 
 ```xml
-<groupId>org.tonsmooth.com</groupId>
+<groupId>io.github.amanigos007</groupId>
 <artifactId>brewright</artifactId>
 <version>1.0-SNAPSHOT</version>
 ```
@@ -32,7 +32,7 @@ Reflections `0.10.2`, SLF4J `2.0.17`, and Logback `1.5.18`.
 ## Project Structure
 
 ```text
-src/main/java/org/tonsmooth/com
+src/main/java/io/github/amanigos
 ├── config
 │   ├── BrowserChannel.java
 │   └── PlaywrightConfig.java
@@ -146,8 +146,8 @@ package com.example.pages;
 import com.google.inject.Inject;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Locator;
-import org.tonsmooth.com.di.PageObject;
-import org.tonsmooth.com.page.BasePage;
+import io.github.amanigos.di.PageObject;
+import io.github.amanigos.page.BasePage;
 
 @PageObject
 public class LoginPage extends BasePage {
@@ -183,9 +183,9 @@ package com.example.tests;
 
 import com.microsoft.playwright.junit.UsePlaywright;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.tonsmooth.com.di.PageObjectInjectionExtension;
-import org.tonsmooth.com.di.ScanPackages;
-import org.tonsmooth.com.options.BrewrightOptionsFactory;
+import io.github.amanigos.di.PageObjectInjectionExtension;
+import io.github.amanigos.di.ScanPackages;
+import io.github.amanigos.options.BrewrightOptionsFactory;
 
 @UsePlaywright(BrewrightOptionsFactory.class)
 @ExtendWith(PageObjectInjectionExtension.class)
@@ -317,7 +317,7 @@ Surefire and write the same custom HTML format manually.
 You can run the reporter manually with custom input and output paths:
 
 ```bash
-java -cp target/classes org.tonsmooth.com.report.SurefireXmlReporter \
+java -cp target/classes io.github.amanigos.report.SurefireXmlReporter \
   target/surefire-reports \
   target/brewright-report/checkout-smoke.html
 ```
@@ -334,7 +334,7 @@ Instead of annotation scanning, you can subclass `PageModule` and bind page obje
 package com.example.di;
 
 import com.microsoft.playwright.Page;
-import org.tonsmooth.com.di.PageModule;
+import io.github.amanigos.di.PageModule;
 import com.example.pages.LoginPage;
 
 public class MyPageModule extends PageModule {
@@ -356,9 +356,9 @@ Then subclass `PageObjectInjectionExtension` and override `createModule(...)` to
 package com.example.di;
 
 import com.microsoft.playwright.Page;
-import org.tonsmooth.com.di.PageObjectInjectionExtension;
-import org.tonsmooth.com.di.PageModule;
-import org.tonsmooth.com.page.BasePage;
+import io.github.amanigos.di.PageObjectInjectionExtension;
+import io.github.amanigos.di.PageModule;
+import io.github.amanigos.page.BasePage;
 
 import java.util.Set;
 

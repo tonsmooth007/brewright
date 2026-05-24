@@ -9,9 +9,9 @@ package com.example.tests;
 
 import com.microsoft.playwright.junit.UsePlaywright;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.tonsmooth.com.di.PageObjectInjectionExtension;
-import org.tonsmooth.com.di.ScanPackages;
-import org.tonsmooth.com.options.BrewrightOptionsFactory;
+import io.github.amanigos.di.PageObjectInjectionExtension;
+import io.github.amanigos.di.ScanPackages;
+import io.github.amanigos.options.BrewrightOptionsFactory;
 
 @UsePlaywright(BrewrightOptionsFactory.class)
 @ExtendWith(PageObjectInjectionExtension.class)
@@ -28,8 +28,8 @@ package com.example.pages;
 import com.google.inject.Inject;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import org.tonsmooth.com.di.PageObject;
-import org.tonsmooth.com.page.BasePage;
+import io.github.amanigos.di.PageObject;
+import io.github.amanigos.page.BasePage;
 
 @PageObject
 public class LoginPage extends BasePage {
