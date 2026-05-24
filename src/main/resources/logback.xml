@@ -1,0 +1,74 @@
+<!--
+    ══════════════════════════════════════════════════════════════════════════════
+    logback.xml  —  DEFAULT configuration shipped inside the framework JAR.
+
+    This file is the FALLBACK for any consuming project that does NOT supply its
+    own Logback configuration.  Logback's discovery order is:
+
+      1. logback-test.xml  in the consuming project's test-classes/   (highest)
+      2. logback.xml       in the consuming project's test-classes/
+      3. logback-test.xml  found inside any JAR on the classpath
+      4. logback.xml       found inside any JAR on the classpath  ← THIS FILE
+      5. Logback built-in default  (WARN-only, no file)            (lowest)
+
+    HOW TO OVERRIDE IN YOUR CONSUMING PROJECT
+    ─────────────────────────────────────────
+    Create  src/test/resources/logback.xml  (or logback-test.xml)  in your
+    project.  That file is placed into target/test-classes/ at build time and
+    will automatically take priority over this one.
+
+    A ready-made template is available in the framework's test-jar at:
+        src/test/resources/logback-consumer-template.xml
+    ══════════════════════════════════════════════════════════════════════════════
+-->
+<configuration>
+
+    <!-- ── Console appender — coloured, human-readable ── -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%cyan(%d{HH:mm:ss.SSS}) %highlight(%-5level) %magenta([%t]) %yellow(%logger{36}) - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ── Rolling file appender ── -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/playwright-tests.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/playwright-tests.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>500MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS}\t%-5level\t[%t]\t%logger{60}\t%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!--
+        Framework package → DEBUG
+        Always visible regardless of which project is consuming the JAR,
+        because BasePage's infrastructure calls now use a static logger
+        named after BasePage.class (org.tonsmoothguru.com.pages.BasePage).
+    -->
+    <logger name="org.tonsmoothguru" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Third-party libraries → WARN (suppress their internal chatter) -->
+    <logger name="com.microsoft.playwright" level="WARN"/>
+    <logger name="com.google.inject"        level="WARN"/>
+    <logger name="org.reflections"          level="WARN"/>
+
+    <!--
+        Root → DEBUG so that consuming project's own page classes
+        (e.g. com.example.pages.LoginPage) are also fully visible
+        without needing any configuration.
+
+        Override this in your own logback.xml if you want less noise.
+    -->
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
