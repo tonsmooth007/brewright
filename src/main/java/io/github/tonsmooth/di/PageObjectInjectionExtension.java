@@ -9,7 +9,8 @@ import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
-import org.reflections.Reflections;
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ScanResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import io.github.tonsmooth.config.PlaywrightConfig;
@@ -214,8 +215,8 @@ public class PageObjectInjectionExtension implements BeforeEachCallback, AfterTe
     }
 
     /**
-     * Walks the test-class hierarchy looking for {@link ScanPackages}, then uses the
-     * Reflections library to find every class in those packages that is annotated with
+     * Walks the test-class hierarchy looking for {@link ScanPackages}, then uses
+     * ClassGraph to find every class in those packages that is annotated with
      * {@link PageObject} and extends {@link BasePage}.
      *
      * @param context the current JUnit extension context
@@ -230,17 +231,24 @@ public class PageObjectInjectionExtension implements BeforeEachCallback, AfterTe
         }
 
         log.debug("Scanning packages for @PageObject classes: {}", (Object) scanPackages.value());
-        // Reflections accepts package name strings directly
-        Reflections reflections = new Reflections((Object[]) scanPackages.value());
 
-        Set<Class<? extends BasePage>> found = reflections.getTypesAnnotatedWith(PageObject.class)
-                .stream()
-                .map(c -> validatePageObjectClass(c, scanPackages.value()))
-                .collect(Collectors.toUnmodifiableSet());
+        try (ScanResult scanResult = new ClassGraph()
+                .acceptPackages(scanPackages.value())
+                .enableAnnotationInfo()
+                .enableClassInfo()
+                .scan()) {
 
-        log.info("Classpath scan found {} @PageObject class(es) in packages {}",
-                found.size(), scanPackages.value());
-        return found;
+            Set<Class<? extends BasePage>> found = scanResult
+                    .getClassesWithAnnotation(PageObject.class.getName())
+                    .loadClasses()
+                    .stream()
+                    .map(c -> validatePageObjectClass(c, scanPackages.value()))
+                    .collect(Collectors.toUnmodifiableSet());
+
+            log.info("Classpath scan found {} @PageObject class(es) in packages {}",
+                    found.size(), scanPackages.value());
+            return found;
+        }
     }
 
     @SuppressWarnings("unchecked")

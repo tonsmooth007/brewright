@@ -27,7 +27,7 @@ It provides reusable infrastructure for:
 
 Core runtime dependencies currently used by the framework include Playwright
 `1.60.0`, JUnit Jupiter `6.1.0`, Guice `7.0.0`, OWNER `1.0.12`,
-Reflections `0.10.2`, SLF4J `2.0.17`, and Logback `1.5.18`.
+ClassGraph `4.8.179`, SLF4J `2.0.17`, and Logback `1.5.18`.
 
 ## Project Structure
 
