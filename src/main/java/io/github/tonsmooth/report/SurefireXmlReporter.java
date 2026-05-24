@@ -1,6 +1,6 @@
-package io.github.amanigos.report;
+package io.github.tonsmooth.report;
 
-import io.github.amanigos.config.PlaywrightConfig;
+import io.github.tonsmooth.config.PlaywrightConfig;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;

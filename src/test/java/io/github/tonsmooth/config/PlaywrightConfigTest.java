@@ -1,4 +1,4 @@
-package io.github.amanigos.config;
+package io.github.tonsmooth.config;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;

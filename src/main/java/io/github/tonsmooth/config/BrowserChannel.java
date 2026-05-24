@@ -1,4 +1,4 @@
-package io.github.amanigos.config;
+package io.github.tonsmooth.config;
 
 import java.util.Arrays;
 import java.util.Set;

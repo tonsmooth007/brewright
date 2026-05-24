@@ -1,4 +1,4 @@
-package io.github.amanigos.di;
+package io.github.tonsmooth.di;
 
 import com.google.inject.Guice;
 import com.google.inject.Injector;
@@ -12,8 +12,8 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import org.reflections.Reflections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.amanigos.config.PlaywrightConfig;
-import io.github.amanigos.page.BasePage;
+import io.github.tonsmooth.config.PlaywrightConfig;
+import io.github.tonsmooth.page.BasePage;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;

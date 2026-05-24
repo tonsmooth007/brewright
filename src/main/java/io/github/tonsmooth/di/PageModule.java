@@ -1,11 +1,11 @@
-package io.github.amanigos.di;
+package io.github.tonsmooth.di;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.microsoft.playwright.Page;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.amanigos.page.BasePage;
+import io.github.tonsmooth.page.BasePage;
 
 import java.util.Collections;
 import java.util.Set;

@@ -1,4 +1,4 @@
-package io.github.amanigos.di;
+package io.github.tonsmooth.di;
 
 import com.google.inject.Guice;
 import com.google.inject.Injector;
@@ -6,7 +6,7 @@ import com.microsoft.playwright.Page;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import io.github.amanigos.page.BasePage;
+import io.github.tonsmooth.page.BasePage;
 
 import java.util.Collections;
 import java.util.Set;

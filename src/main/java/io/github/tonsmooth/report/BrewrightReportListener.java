@@ -1,4 +1,4 @@
-package io.github.amanigos.report;
+package io.github.tonsmooth.report;
 
 import org.junit.platform.engine.TestExecutionResult;
 import org.junit.platform.engine.TestSource;
@@ -7,10 +7,10 @@ import org.junit.platform.engine.support.descriptor.MethodSource;
 import org.junit.platform.launcher.TestExecutionListener;
 import org.junit.platform.launcher.TestIdentifier;
 import org.junit.platform.launcher.TestPlan;
-import io.github.amanigos.report.SurefireXmlReporter.TestCaseResult;
-import io.github.amanigos.report.SurefireXmlReporter.TestReport;
-import io.github.amanigos.report.SurefireXmlReporter.TestStatus;
-import io.github.amanigos.report.SurefireXmlReporter.TestSuiteResult;
+import io.github.tonsmooth.report.SurefireXmlReporter.TestCaseResult;
+import io.github.tonsmooth.report.SurefireXmlReporter.TestReport;
+import io.github.tonsmooth.report.SurefireXmlReporter.TestStatus;
+import io.github.tonsmooth.report.SurefireXmlReporter.TestSuiteResult;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;

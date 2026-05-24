@@ -1,9 +1,9 @@
-package io.github.amanigos.page;
+package io.github.tonsmooth.page;
 
 import com.microsoft.playwright.Page;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.amanigos.config.PlaywrightConfig;
+import io.github.tonsmooth.config.PlaywrightConfig;
 
 /**
  * Abstract base class for all Page Object classes in this framework.

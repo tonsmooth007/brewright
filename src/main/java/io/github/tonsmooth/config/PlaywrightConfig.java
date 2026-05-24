@@ -1,4 +1,4 @@
-package io.github.amanigos.config;
+package io.github.tonsmooth.config;
 
 import org.aeonbits.owner.Config;
 import org.aeonbits.owner.Config.LoadPolicy;
@@ -39,7 +39,7 @@ import org.aeonbits.owner.ConfigFactory;
  * }</pre>
  *
  * @see BrowserChannel
- * @see io.github.amanigos.options.BrewrightOptionsFactory
+ * @see io.github.tonsmooth.options.BrewrightOptionsFactory
  */
 @LoadPolicy(LoadType.MERGE)
 @Config.Sources({"system:properties", "classpath:playwright.properties"})

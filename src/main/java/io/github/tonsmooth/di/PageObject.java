@@ -1,4 +1,4 @@
-package io.github.amanigos.di;
+package io.github.tonsmooth.di;
 
 import java.lang.annotation.*;
 
@@ -8,7 +8,7 @@ import java.lang.annotation.*;
  *
  * <h3>Rules for annotated classes:</h3>
  * <ol>
- *   <li>Must extend {@link io.github.amanigos.page.BasePage}.</li>
+ *   <li>Must extend {@link io.github.tonsmooth.page.BasePage}.</li>
  *   <li>Must have a single constructor annotated with {@code @Inject} that accepts a
  *       Playwright {@link com.microsoft.playwright.Page}.</li>
  * </ol>

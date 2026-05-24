@@ -1,4 +1,4 @@
-package io.github.amanigos.report;
+package io.github.tonsmooth.report;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,8 +8,8 @@ import org.junit.platform.launcher.LauncherDiscoveryRequest;
 import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
 import org.junit.platform.launcher.core.LauncherFactory;
 import org.opentest4j.TestAbortedException;
-import io.github.amanigos.report.SurefireXmlReporter.TestReport;
-import io.github.amanigos.report.SurefireXmlReporter.TestStatus;
+import io.github.tonsmooth.report.SurefireXmlReporter.TestReport;
+import io.github.tonsmooth.report.SurefireXmlReporter.TestStatus;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

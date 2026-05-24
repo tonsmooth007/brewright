@@ -1,4 +1,4 @@
-package io.github.amanigos.di;
+package io.github.tonsmooth.di;
 
 import java.lang.annotation.*;
 
@@ -24,7 +24,7 @@ import java.lang.annotation.*;
  * }</pre>
  *
  * <p>Every class found in the specified packages that is annotated with {@link PageObject}
- * and extends {@link io.github.amanigos.page.BasePage} will be bound automatically
+ * and extends {@link io.github.tonsmooth.page.BasePage} will be bound automatically
  * in Guice — no changes to {@code PageModule} needed.</p>
  *
  * @see PageObject

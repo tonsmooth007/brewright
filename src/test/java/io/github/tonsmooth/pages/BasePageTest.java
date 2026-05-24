@@ -1,11 +1,11 @@
-package io.github.amanigos.pages;
+package io.github.tonsmooth.pages;
 
 import com.microsoft.playwright.Page;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import io.github.amanigos.config.PlaywrightConfig;
-import io.github.amanigos.page.BasePage;
+import io.github.tonsmooth.config.PlaywrightConfig;
+import io.github.tonsmooth.page.BasePage;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

@@ -1,4 +1,4 @@
-package io.github.amanigos.di;
+package io.github.tonsmooth.di;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

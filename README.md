@@ -20,7 +20,7 @@ It provides reusable infrastructure for:
 ## Maven Coordinates
 
 ```xml
-<groupId>io.github.amanigos007</groupId>
+<groupId>io.github.tonsmooth007</groupId>
 <artifactId>brewright</artifactId>
 <version>1.0-SNAPSHOT</version>
 ```
@@ -32,7 +32,7 @@ Reflections `0.10.2`, SLF4J `2.0.17`, and Logback `1.5.18`.
 ## Project Structure
 
 ```text
-src/main/java/io/github/amanigos
+src/main/java/io/github/tonsmooth
 ├── config
 │   ├── BrowserChannel.java
 │   └── PlaywrightConfig.java

@@ -1,4 +1,4 @@
-package io.github.amanigos.options;
+package io.github.tonsmooth.options;
 
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.junit.Options;

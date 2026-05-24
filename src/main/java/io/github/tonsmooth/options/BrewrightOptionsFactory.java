@@ -1,4 +1,4 @@
-package io.github.amanigos.options;
+package io.github.tonsmooth.options;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
@@ -6,8 +6,8 @@ import com.microsoft.playwright.junit.Options;
 import com.microsoft.playwright.junit.OptionsFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.amanigos.config.BrowserChannel;
-import io.github.amanigos.config.PlaywrightConfig;
+import io.github.tonsmooth.config.BrowserChannel;
+import io.github.tonsmooth.config.PlaywrightConfig;
 
 import java.util.List;
 
